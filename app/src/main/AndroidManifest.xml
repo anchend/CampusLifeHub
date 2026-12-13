@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <uses-permission android:name="android.permission.CAMERA" />
+
+  <uses-feature
+    android:name="android.hardware.camera"
+    android:required="false" />
+
+  <queries>
+    <!-- 全国高校主流洗浴、饮水、洗衣与综合校园服务应用 -->
+    <package android:name="com.qiekj.user" />
+    <package android:name="com.cloudora.android" />
+    <package android:name="com.klcxkj.zqxy" />
+    <package android:name="com.klcxkj.rs" />
+    <package android:name="com.xiaolian.prometheus" />
+    <package android:name="com.whxinna.userplatform" />
+    <package android:name="com.school.water" />
+    <package android:name="com.haier.uhome.washer" />
+    <package android:name="com.haier.wash" />
+    <package android:name="com.midea.vm.washer" />
+    <package android:name="com.ujing.app" />
+    <package android:name="com.zhishan.washer" />
+    <package android:name="com.sys.washmashine" />
+    <package android:name="com.a9second.weilaixi.wlx" />
+    <package android:name="com.newcapec.mobile.ncp" />
+    <package android:name="cn.com.yunma.school.app" />
+    <package android:name="com.wisedu.cpdaily" />
+    <package android:name="com.eg.android.AlipayGphone" />
+    <package android:name="com.tencent.mm" />
+
+    <!-- 允许列出本机桌面可启动应用，用于自定义添加其他校园应用 -->
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <data android:scheme="alipays" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <data android:scheme="alipayqr" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <data android:scheme="weixin" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <data android:scheme="https" />
+    </intent>
+  </queries>
+
+  <application
+    android:allowBackup="false"
+    android:dataExtractionRules="@xml/data_extraction_rules"
+    android:fullBackupContent="false"
+    android:icon="@mipmap/ic_launcher"
+    android:label="@string/app_name"
+    android:roundIcon="@mipmap/ic_launcher_round"
+    android:supportsRtl="true"
+    android:theme="@style/Theme.CampusLifeHub"
+    android:usesCleartextTraffic="false">
+
+    <activity
+      android:name=".MainActivity"
+      android:exported="true"
+      android:launchMode="singleTop"
+      android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+      <meta-data
+        android:name="android.app.shortcuts"
+        android:resource="@xml/shortcuts" />
+    </activity>
+
+    <!-- 下拉状态栏快捷磁贴：校园扫一扫 -->
+    <service
+      android:name=".tile.ScanTileService"
+      android:exported="true"
+      android:icon="@drawable/ic_tile_scan"
+      android:label="@string/tile_scan_label"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
+    <!-- 下拉状态栏快捷磁贴：洗浴 · 热水 -->
+    <service
+      android:name=".tile.WaterTileService"
+      android:exported="true"
+      android:icon="@drawable/ic_tile_water"
+      android:label="@string/tile_shower_label"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
+    <!-- 下拉状态栏快捷磁贴：直饮 · 打水 -->
+    <service
+      android:name=".tile.DrinkTileService"
+      android:exported="true"
+      android:icon="@drawable/ic_tile_drink"
+      android:label="@string/tile_drink_label"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
+    <!-- 下拉状态栏快捷磁贴：校园洗衣 -->
+    <service
+      android:name=".tile.LaundryTileService"
+      android:exported="true"
+      android:icon="@drawable/ic_tile_laundry"
+      android:label="@string/tile_laundry_label"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
+  </application>
+
+</manifest>

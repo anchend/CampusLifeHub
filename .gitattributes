@@ -1,0 +1,16 @@
+# 默认文本用 LF 存储，Windows 检出时再按平台转换，
+# 避免 Kotlin/XML 混着 CRLF 和 LF 让 diff 永远显示"整份文件都改了"。
+* text=auto eol=lf
+
+# 二进制文件不要做换行转换，也不要尝试 diff
+*.png binary
+*.jpg binary
+*.webp binary
+*.jks binary
+*.keystore binary
+*.p12 binary
+
+# 签名材料不进 `git archive` 产物（zip/tar 分发源码时不该带上）
+keystore.properties export-ignore
+*.jks export-ignore
+*.keystore export-ignore

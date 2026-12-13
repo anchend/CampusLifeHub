@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut
+    android:shortcutId="quick_scan"
+    android:enabled="true"
+    android:icon="@drawable/ic_shortcut_scan"
+    android:shortcutShortLabel="@string/shortcut_scan_short"
+    android:shortcutLongLabel="@string/shortcut_scan_long">
+    <intent
+      android:action="app.campus.lifehub.ACTION_SCAN"
+      android:targetPackage="app.campus.lifehub"
+      android:targetClass="app.campus.lifehub.MainActivity" />
+  </shortcut>
+  <shortcut
+    android:shortcutId="quick_shower"
+    android:enabled="true"
+    android:icon="@drawable/ic_shortcut_shower"
+    android:shortcutShortLabel="@string/shortcut_shower_short"
+    android:shortcutLongLabel="@string/shortcut_shower_long">
+    <intent
+      android:action="app.campus.lifehub.ACTION_SHOWER"
+      android:targetPackage="app.campus.lifehub"
+      android:targetClass="app.campus.lifehub.MainActivity" />
+  </shortcut>
+  <shortcut
+    android:shortcutId="quick_drink"
+    android:enabled="true"
+    android:icon="@drawable/ic_shortcut_drink"
+    android:shortcutShortLabel="@string/shortcut_drink_short"
+    android:shortcutLongLabel="@string/shortcut_drink_long">
+    <intent
+      android:action="app.campus.lifehub.ACTION_DRINK"
+      android:targetPackage="app.campus.lifehub"
+      android:targetClass="app.campus.lifehub.MainActivity" />
+  </shortcut>
+  <shortcut
+    android:shortcutId="quick_laundry"
+    android:enabled="true"
+    android:icon="@drawable/ic_shortcut_laundry"
+    android:shortcutShortLabel="@string/shortcut_laundry_short"
+    android:shortcutLongLabel="@string/shortcut_laundry_long">
+    <intent
+      android:action="app.campus.lifehub.ACTION_LAUNDRY"
+      android:targetPackage="app.campus.lifehub"
+      android:targetClass="app.campus.lifehub.MainActivity" />
+  </shortcut>
+</shortcuts>

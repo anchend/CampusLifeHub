@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- windowBackground 必须显式指定：
+       parent 换成 NoActionBar 后不带任何背景，targetSdk 31+ 的系统启动画面会退回默认白底，
+       深色模式下用户会先看到一下刺眼的白，再切到应用自己的深色界面。 -->
+  <style name="Theme.CampusLifeHub" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:windowBackground">@color/splash_background</item>
+  </style>
+</resources>

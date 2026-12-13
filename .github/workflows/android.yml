@@ -1,0 +1,75 @@
+name: Android CI
+
+# 目的很窄：在合并前拦住"只有装到真机才会暴露"的那一类问题。
+# 尤其 assembleMinifiedDebug —— 它跑完整 R8，是唯一能在 CI 里发现
+# 反射裁剪 / 序列化器被裁 / 枚举被改名 的关卡。
+# 普通 debug 包对这些一律免疫，所以只跑 assembleDebug 等于没测。
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # 固定 21：AGP 9 + compileSdk 37 在 JDK 27 上会让
+      # androidJdkImage 的 jlink 转换失败（--disable-plugin system-modules 已不适用），
+      # 表现为 "Could not resolve all files for configuration ':app:androidJdkImage'"。
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Lint
+        run: ./gradlew lintDebug --stacktrace
+
+      - name: Assemble debug
+        run: ./gradlew assembleDebug --stacktrace
+
+      # 关键关卡：debug 签名的 R8 包，能在没有 keystore 的 CI 上装出"发布形态"
+      - name: Assemble minified (R8) variant
+        run: ./gradlew assembleMinifiedDebug --stacktrace
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: app/build/reports/tests/
+          retention-days: 7
+
+      - name: Upload lint report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-debug.html
+          retention-days: 7
+
+      # mapping.txt 必须和 APK 一起留档，否则线上崩溃栈没法还原成可读的类名方法名。
+      - name: Upload R8 mapping
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mapping
+          path: app/build/outputs/mapping/minifiedDebug/mapping.txt
+          if-no-files-found: warn
+          retention-days: 30

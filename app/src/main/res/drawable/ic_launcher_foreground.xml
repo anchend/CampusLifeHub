@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+  android:width="108dp"
+  android:height="108dp"
+  android:viewportWidth="108"
+  android:viewportHeight="108">
+  <!-- 极简柔和外框：四合一扫描与聚合角标 -->
+  <path
+    android:fillColor="#00000000"
+    android:strokeColor="#E0F2FE"
+    android:strokeWidth="5"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M31,42 V35 A4,4 0 0,1 35,31 H42 M66,31 H73 A4,4 0 0,1 77,35 V42 M77,66 V73 A4,4 0 0,1 73,77 H66 M42,77 H35 A4,4 0 0,1 31,73 V66" />
+  <!-- 中心水滴与柔光波纹：象征热水+洗护聚合 -->
+  <path
+    android:fillColor="#FFFFFF"
+    android:pathData="M54,35 C54,35 41,49.5 41,58.5 A13,13 0 0,0 67,58.5 C67,49.5 54,35 54,35 Z" />
+  <path
+    android:fillColor="#38BDF8"
+    android:pathData="M46,60 C49.5,56.5 54.5,63 62,58.5 A8.8,8.8 0 0,1 46,60 Z" />
+</vector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">CampusLifeHub</string>
+  <string name="tile_scan_label">Campus QR Scan</string>
+  <string name="tile_shower_label">Shower &amp; Hot Water</string>
+  <string name="tile_drink_label">Drinking Water</string>
+  <string name="tile_laundry_label">Campus Laundry</string>
+  <string name="shortcut_scan_short">Scan QR</string>
+  <string name="shortcut_scan_long">Unified Campus QR Scanner</string>
+  <string name="shortcut_shower_short">Shower</string>
+  <string name="shortcut_shower_long">Quick launch shower service</string>
+  <string name="shortcut_drink_short">Water</string>
+  <string name="shortcut_drink_long">Quick launch drinking water service</string>
+  <string name="shortcut_laundry_short">Laundry</string>
+  <string name="shortcut_laundry_long">Quick launch laundry service</string>
+</resources>

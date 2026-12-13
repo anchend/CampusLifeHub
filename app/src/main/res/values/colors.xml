@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- 冷启动时系统先画 windowBackground，再交给 Compose。
+       这里取深色主题的底色，避免默认主题的白底在夜里闪一下。 -->
+  <color name="splash_background">#F1F5F9</color>
+</resources>

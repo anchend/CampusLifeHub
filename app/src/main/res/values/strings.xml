@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">一码校园</string>
+  <string name="tile_scan_label">校园扫一扫</string>
+  <string name="tile_shower_label">洗浴 · 热水</string>
+  <string name="tile_drink_label">直饮 · 打水</string>
+  <string name="tile_laundry_label">校园洗衣</string>
+  <string name="shortcut_scan_short">统一扫一扫</string>
+  <string name="shortcut_scan_long">校园设备统一扫一扫</string>
+  <string name="shortcut_shower_short">洗浴 · 热水</string>
+  <string name="shortcut_shower_long">快捷启动洗浴热水服务</string>
+  <string name="shortcut_drink_short">直饮 · 打水</string>
+  <string name="shortcut_drink_long">快捷启动直饮开水服务</string>
+  <string name="shortcut_laundry_short">校园洗衣</string>
+  <string name="shortcut_laundry_long">快捷启动校园洗衣服务</string>
+</resources>
