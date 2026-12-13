@@ -312,6 +312,7 @@ class QrRouterEdgeCasesTest {
       "860000000000004",
       ServiceLauncher.extractLife798Sn("HTTPS://I.HNKZY.COM/nfc.html?q=860000000000004")
     )
+    assertNull(ServiceLauncher.extractLife798Sn("42"))
     assertNull(ServiceLauncher.extractLife798Sn("https://example.com/nfc.html?q=860000000000005"))
     assertNull(ServiceLauncher.extractLife798Sn("https://i.hnkzy.com/q/1/not-a-number"))
     assertNull(ServiceLauncher.extractLife798Sn("   "))

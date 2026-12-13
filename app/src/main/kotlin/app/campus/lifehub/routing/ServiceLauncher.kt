@@ -334,7 +334,7 @@ object ServiceLauncher {
   internal fun extractLife798Sn(rawContent: String): String? {
     val trimmed = rawContent.trim()
     if (trimmed.isEmpty()) return null
-    if (trimmed.all(Char::isDigit)) return trimmed
+    if (trimmed.length >= 6 && trimmed.all(Char::isDigit)) return trimmed
     if (!isHttpUrl(trimmed)) return null
     val uri = runCatching { URI(trimmed) }.getOrNull() ?: return null
     val host = uri.host.orEmpty().lowercase()

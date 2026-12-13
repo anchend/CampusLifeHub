@@ -108,7 +108,7 @@
 ```bash
 git clone https://github.com/anchend/CampusLifeHub.git
 cd CampusLifeHub
-./gradlew testDebugUnitTest   # 单元测试（34 条路由与安全边界用例）
+./gradlew testDebugUnitTest   # 单元测试（35 条路由与安全边界用例）
 ./gradlew lintDebug           # Android Lint 静态检查
 ./gradlew assembleDebug       # Debug APK（Windows 使用 .\gradlew.bat）
 ```
