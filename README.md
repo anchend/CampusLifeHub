@@ -7,13 +7,14 @@
 <p><strong>把宿舍楼里零散的校园设备二维码，收进一个离线液态玻璃收藏盒。</strong></p>
 
 <p>
-  <img src="https://img.shields.io/badge/Version-v1.1.0-0D6A76?style=flat-square" alt="v1.1.0" />
+  <a href="https://github.com/anchend/CampusLifeHub/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20v1.1.0-0D9488?style=flat-square&logo=android&logoColor=white" alt="下载最新版 APK" /></a>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
   <img src="https://img.shields.io/badge/Network-Zero%20Permission-0284C7?style=flat-square" alt="零网络权限" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" /></a>
 </p>
 
 <p>
+  <a href="https://github.com/anchend/CampusLifeHub/releases/latest"><b>下载安装</b></a> ·
   <a href="#使用流程">使用流程</a> ·
   <a href="#界面预览">界面预览</a> ·
   <a href="#隐私与边界">隐私与边界</a> ·
