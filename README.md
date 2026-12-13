@@ -1,104 +1,172 @@
-# 一码校园（CampusLifeHub）
+<div align="center">
 
-![一码校园横幅](docs/screenshots/banner.png)
+<img src="docs/screenshots/app_icon.png" width="104" height="104" alt="一码校园应用图标" />
 
-![v1.1.0](https://img.shields.io/badge/Version-v1.1.0-0F6B75?style=flat) ![Android 8.0+](https://img.shields.io/badge/Platform-Android%208.0%2B-3DDC84?logo=android&logoColor=white) [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<h1>一码校园 · CampusLifeHub</h1>
 
-> 学生个人开发的开源 Android 应用，与任何校园服务平台及学校均无隶属、授权或合作关系；首次打开需阅读并勾选《免责声明与使用须知》。
+<p><strong>把宿舍楼里零散的校园设备二维码，收进一个离线液态玻璃收藏盒。</strong></p>
 
-洗浴要开胖乖生活，饮水要开慧生活798，洗衣是 U净，吹风机又挂在另一个小程序里——宿舍楼里的设备二维码背后，是五六个互不相通的入口：扫完码先猜该开哪个 App，进了 App 再点几层才找到那台设备。
+<p>
+  <img src="https://img.shields.io/badge/Version-v1.1.0-0D6A76?style=flat-square" alt="v1.1.0" />
+  <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+" />
+  <img src="https://img.shields.io/badge/Network-Zero%20Permission-0284C7?style=flat-square" alt="零网络权限" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-475569?style=flat-square" alt="MIT License" /></a>
+</p>
 
-一码校园把这些校园设备二维码收进一个本地收藏盒：**扫一次，认出平台和设备，然后按你选的通道交由系统标准接口打开**——链接顺手存进本地收藏，下次不用再满宿舍找二维码。**零网络权限**、纯离线、零账号、无广告。
+<p>
+  <a href="#使用流程">使用流程</a> ·
+  <a href="#界面预览">界面预览</a> ·
+  <a href="#隐私与边界">隐私与边界</a> ·
+  <a href="#本地构建">本地构建</a> ·
+  <a href="#支持与开源">支持与开源</a>
+</p>
 
-## 它怎么用
+<br />
 
-**① 扫** —— 统一扫一扫：Camera2 实时识码 + 相册两档离线解码，自动认出 15+ 高校主流平台（洗浴、饮水、洗衣、吹风、校园综合…）和设备标识；磨花反光或 LCD 点阵屏上的旧码会自动降噪重试。
+<img src="docs/screenshots/banner.png" width="100%" alt="一码校园横幅预览" />
 
-**② 收** —— 把设备链接存成本地收藏卡：随时离线重新生成清晰放大的二维码方便核对或分享给室友，长按卡片可改名、换通道、固定到桌面或删除。
+</div>
 
-**③ 直达** —— 按设备通道选择最合适的公开入口：官方客户端（优先匹配系统公开 App Link，否则打开客户端并自动复制设备码）、支付宝、微信或系统浏览器。所有出站跳转先弹确认卡，**你点第二次才真正离开本应用**。
+<br />
 
-## 还有一些
+> 独立开源的个人 Android 工具，与任何校园服务平台及学校均无隶属、授权或合作关系。首次打开需阅读并勾选应用内《免责声明与使用须知》。
 
-- **零网络权限**：`AndroidManifest.xml` 不声明 `INTERNET` 权限，应用从系统层面物理断网；网页与 GitHub 链接一律经确认后交由系统默认浏览器打开。
-- **轻量聚合模式**：不想为每台设备装一个 App？服务可改走支付宝小程序 / 快捷搜索打开。
-- **快捷入口**：首页场景胶囊、底部悬浮栏、下拉控制中心磁贴、桌面快捷方式，绑定随你改。
-- **液态玻璃主题**：5 套玻璃色板 × 浅色 / 深色 / 跟随系统，Android 12+ 支持 Material You 壁纸取色。
-- **配置备份**：一键复制 / 粘贴配置 JSON，换机不丢收藏。
+宿舍里洗澡用胖乖生活，打水开慧生活798，洗衣是 U净或海尔，吹风机又藏在另一个小程序里。每次站在设备前，都得先翻半天找对应的 App，再对着起雾或反光的小屏幕反复扫码。
+
+**一码校园**做的事情很克制：把这些设备二维码统一离线收进本地。扫一次就能认出平台和设备，之后点一下卡片、悬浮栏或系统下拉磁贴，经你确认后交由系统标准接口打开——**不申请网络权限、不建账号、没有广告**。
+
+---
+
+## 使用流程
+
+| 01 · 统一识码 | 02 · 本地收藏 | 03 · 确认直达 |
+| :--- | :--- | :--- |
+| 原生 Camera2 实时扫描 + 相册两档离线解码，内置低通去网点与自适应二值化，兼容反光或点阵 LCD 屏旧码；自动识别 **15+ 高校主流平台**。 | 把常用淋浴、饮水机、洗衣机存成本地卡片；随时离线重新生成清晰放大的二维码方便核对或分享给室友，长按可改名、换通道、固定到桌面。 | 按通道选择官方客户端（优先匹配系统公开 App Link，否则拉起客户端并自动复制设备码）、支付宝、微信或系统浏览器；**每次出站均先弹窗确认**。 |
+
+---
+
+## 细节体验
+
+- **物理零联网**：`AndroidManifest.xml` 不声明 `INTERNET` 权限，从 Android 系统层面杜绝联网可能；打开网页或查看本仓库时，经二次确认后交由系统默认浏览器完成。
+- **液态玻璃视觉体系**：零第三方 UI 库纯 Compose 手绘，内置 **5 套精选玻璃色板**（晴空冰川、晨雾青瓷、落日橘光、暮色紫罗、霜灰曜石）× 浅色 / 深色 / 跟随系统，Android 12+ 支持 Material You 壁纸动态取色与硬件 `RenderEffect` 折射模糊。
+- **顺手的系统入口**：首页三场景胶囊、底部悬浮玻璃栏、4 枚下拉控制中心快捷磁贴、桌面固定快捷方式，绑定目标随时可换。
+- **轻量聚合与一键备份**：开启轻量聚合模式可优先走支付宝小程序/搜索以减少装包；全部收藏与偏好支持一键复制/粘贴 JSON 迁移。
+
+---
 
 ## 界面预览
 
-|     |     |     |
-| :---: | :---: | :---: |
-| ![浅色首页](docs/screenshots/home.png)  <br>**首页 · 晨雾青瓷** | ![深色首页](docs/screenshots/home_dark.jpg)  <br>**首页 · 落日橘光（深色）** | ![主题面板](docs/screenshots/theme_sunset.jpg)  <br>**液态玻璃主题面板** |
-| ![服务库](docs/screenshots/services.jpg)  <br>**高校主流服务库** | ![玻璃色板](docs/screenshots/theme_glacier.jpg)  <br>**玻璃色板 · 晴空冰川** | ![设置](docs/screenshots/settings.png)  <br>**偏好与快捷入口设置** |
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/home.png" alt="浅色首页 · 晨雾青瓷" /><br />
+      <sub><b>首页 · 晨雾青瓷</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/home_dark.jpg" alt="深色首页 · 落日橘光" /><br />
+      <sub><b>深色首页 · 落日橘光</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/theme_sunset.jpg" alt="液态玻璃主题面板" /><br />
+      <sub><b>液态玻璃主题面板</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/services.jpg" alt="高校主流服务库" /><br />
+      <sub><b>15+ 高校主流服务库</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/theme_glacier.jpg" alt="玻璃色板 · 晴空冰川" /><br />
+      <sub><b>玻璃色板 · 晴空冰川</b></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/settings.png" alt="偏好与快捷入口设置" /><br />
+      <sub><b>偏好与快捷磁贴设置</b></sub>
+    </td>
+  </tr>
+</table>
 
-> 截图均为实机拍摄并做脱敏处理（收藏设备名称与位置已打码），界面数据为示例收藏。
+> <sub>以上均为真机实拍并做脱敏处理（收藏设备名称与位置已打码），界面数据为示例收藏。</sub>
+
+---
 
 ## 隐私与边界
 
-1. **物理断网，数据只在你手机里**：不申请 `INTERNET` 权限，无任何后端、无统计 SDK、无广告；收藏与偏好存于应用私有目录的本地 JSON，并排除系统云备份与换机迁移。
-2. **不碰第三方账号**：不破解、不绕过、不干扰任何平台的登录与支付；外部跳转仅通过 Android 系统标准公开 Intent 唤起你已安装的官方客户端或系统浏览器，不硬编码第三方未公开组件。
-3. **商标归属**：提及的平台名称与商标归各自权利人所有，仅在指示跳转目标的必要范围内使用；如认为引用不妥请提 Issue，核实后更正或移除。
-4. 完整条款见应用内《免责声明与使用须知》与 [PRIVACY.md](PRIVACY.md)。
+1. **零网络权限，数据只留在本机**：仅声明 1 项可选权限 `CAMERA`（相册选图走系统 `PickVisualMedia`，无需存储权限）；数据以本地 JSON 存于应用私有目录，并通过 `allowBackup="false"` 与 `data_extraction_rules.xml` 排除云备份与设备迁移。
+2. **只走系统标准公开接口**：不破解、不绕过、不干扰任何第三方平台的登录与支付流程，不硬编码第三方未公开内部组件；所有外部跳转均由用户点击二次确认后触发。
+3. **商标权归属**：提及的校园平台名称仅在指示跳转目标的必要范围内使用，商标及相关权利归各自权利人所有；如认为引用不妥请提 [Issue](https://github.com/anchend/CampusLifeHub/issues)，核实后及时更正或移除。
+4. 完整条款见应用内《免责声明与使用须知》及 [PRIVACY.md](PRIVACY.md)。
 
-## 技术栈与构建
+---
 
-- Kotlin `2.3.20` · Jetpack Compose + Material 3 · 自研 Liquid Glass 视觉组件（`ui/glass/`），零第三方 UI 依赖
-- 识码：原生 Camera2 + ZXing core `3.5.3`（相机实时帧 + 相册两档离线解码）
-- 架构：ViewModel + StateFlow + `kotlinx.serialization` 本地 JSON（含 schema 迁移）；测试：JUnit 4 + `kotlinx-coroutines-test`
-- 环境：JDK 17/21，`compileSdk 37` / `minSdk 26`
+## 本地构建
+
+**技术栈**：Kotlin `2.3.20` · Jetpack Compose + Material 3 · 原生 Camera2 + ZXing `3.5.3` · `kotlinx.serialization` · JUnit 4（JDK 17/21，`compileSdk 37` / `minSdk 26`）
 
 ```bash
 git clone https://github.com/anchend/CampusLifeHub.git
 cd CampusLifeHub
-./gradlew testDebugUnitTest   # 单元测试
-./gradlew assembleDebug       # Debug APK（Windows 用 .\gradlew.bat）
+./gradlew testDebugUnitTest   # 单元测试（34 条路由与安全边界用例）
+./gradlew lintDebug           # Android Lint 静态检查
+./gradlew assembleDebug       # Debug APK（Windows 使用 .\gradlew.bat）
 ```
 
-Release 签名读取仓库根目录的 `keystore.properties`（该文件与 `.jks` 均在 `.gitignore` 中、不入库）；按 `app/build.gradle.kts` 里的字段自建即可，缺失时 release 构建会直接报错提醒。
+> Release 签名读取仓库根目录的 `keystore.properties`（与 `.jks` 均在 `.gitignore` 中、不入库）；字段定义见 `app/build.gradle.kts`，缺失时 Release 构建会直接提示。
 
-## 项目结构
+<details>
+<summary><b>展开查看项目目录结构与后续计划</b></summary>
 
 ```text
 app/src/
 ├── main/kotlin/app/campus/lifehub/
-│   ├── MainActivity.kt            # 入口与快捷指令分发
-│   ├── model/LifeHubModels.kt     # 数据模型与状态
+│   ├── MainActivity.kt            # 入口、边到边适配与快捷指令分发
+│   ├── model/LifeHubModels.kt     # 领域模型与状态定义
 │   ├── data/
-│   │   ├── LifeHubStore.kt        # 本地 JSON 读写与 schema 迁移
+│   │   ├── LifeHubStore.kt        # 私有目录原子读写与 schema 迁移
 │   │   └── ServicePresets.kt      # 15+ 校园服务平台预设
 │   ├── routing/
-│   │   ├── QrRouter.kt            # 二维码解析与平台匹配
-│   │   └── ServiceLauncher.kt     # 标准公开 Intent 多通道启动逻辑
-│   ├── scanner/                   # Camera2 实时扫码与相册离线识码
-│   ├── tile/QuickTiles.kt         # 下拉磁贴
+│   │   ├── QrRouter.kt            # 二维码解析、host 优先匹配与协议构造
+│   │   └── ServiceLauncher.kt     # 系统标准公开 Intent 多通道启动
+│   ├── scanner/                   # Camera2 实时扫描与相册两档离线解码
+│   ├── tile/QuickTiles.kt         # 下拉控制中心磁贴
 │   └── ui/
-│       ├── LifeHubHomeScreen.kt   # 首页与出站确认卡
-│       ├── DisclaimerScreen.kt    # 免责声明全文与项目支持（含微信/支付宝赞赏码）
-│       ├── SheetsAndDialogs.kt    # 设置/结果/弹窗
-│       ├── glass/                 # 液态玻璃、动效与触感组件
-│       └── theme/                 # 主题与 5 套色板
+│       ├── LifeHubHomeScreen.kt   # 首页、场景入口与出站确认卡
+│       ├── DisclaimerScreen.kt    # 免责声明全文与项目支持（微信/支付宝赞赏码）
+│       ├── SheetsAndDialogs.kt    # 结果页、设置与配置弹窗
+│       ├── glass/                 # 自研 Liquid Glass、弹簧动效与分级触感
+│       └── theme/                 # 5 套玻璃色板与 Material You 动态取色
 └── test/kotlin/app/campus/lifehub/
     ├── QrRouterTest.kt
     └── QrRouterEdgeCasesTest.kt
 ```
 
-## 更新日志
+- **v1.1.0**（2026-12-13）：首个开源版本。统一离线扫一扫、本地收藏与高清重生成、标准公开 Intent 确认直达、零网络权限、5 套液态玻璃主题、下拉磁贴、配置备份与新版液态青瓷图标。
+- 后续迭代方向见 [ROADMAP.md](ROADMAP.md)。
 
-- **v1.1.0**（2026-12-13）：首个开源版本。统一扫一扫（相机 + 相册离线解码）、本地收藏与高清重生成、标准公开 Intent 快捷跳转、零网络权限、5 套液态玻璃主题、快捷入口、配置备份与项目支持。
+</details>
 
-后续版本更新将记录于此；往后想做什么在 [ROADMAP.md](ROADMAP.md)。
+---
 
-## 反馈与支持
+## 支持与开源
 
-- 好用就点一颗 **Star ⭐**；Bug、平台适配与功能建议请提 [Issue](https://github.com/anchend/CampusLifeHub/issues)；欢迎 PR 补充校园平台预设或匹配规则。
-- 本项目免费开源无广告。如果它帮你省下了在五六个 App 之间反复横跳的时间：
+如果这个小工具刚好帮你在宿舍少切了几个 App，欢迎点一颗 **Star**，也欢迎提 [Issue](https://github.com/anchend/CampusLifeHub/issues) 或 PR 补充你所在高校的平台预设。
 
-|     |     |
-| :---: | :---: |
-| ![微信赞赏](docs/sponsor/wechat.png)  <br>**微信支付** | ![支付宝赞赏](docs/sponsor/alipay.png)  <br>**支付宝** |
+本项目完全免费、开源、无广告。如果你愿意自愿请作者喝杯咖啡：
 
-## 开源协议
+<div align="center">
+<table>
+  <tr>
+    <td align="center">
+      <img src="docs/sponsor/wechat.png" width="180" alt="微信赞赏" /><br />
+      <sub><b>微信赞赏</b></sub>
+    </td>
+    <td align="center">
+      <img src="docs/sponsor/alipay.png" width="180" alt="支付宝赞赏" /><br />
+      <sub><b>支付宝赞赏</b></sub>
+    </td>
+  </tr>
+</table>
+</div>
 
-[MIT License](LICENSE)。
+基于 [MIT License](LICENSE) 开源。
