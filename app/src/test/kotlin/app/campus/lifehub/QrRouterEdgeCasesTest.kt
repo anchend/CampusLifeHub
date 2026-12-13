@@ -292,4 +292,28 @@ class QrRouterEdgeCasesTest {
       ServiceLauncher.buildNativeDeepLink(fullUriService, "https://example.com/q/1/12345")
     )
   }
+
+  @Test
+  fun extractLife798SnHandlesAllSupportedFormsAndRejectsForeignHosts() {
+    assertEquals("860000000000001", ServiceLauncher.extractLife798Sn("860000000000001"))
+    assertEquals(
+      "860000000000001",
+      ServiceLauncher.extractLife798Sn("https://i.hnkzy.com/nfc.html?q=860000000000001")
+    )
+    assertEquals(
+      "860000000000002",
+      ServiceLauncher.extractLife798Sn("https://i.hnkzy.com/nfc.html?id=860000000000002")
+    )
+    assertEquals(
+      "860000000000003",
+      ServiceLauncher.extractLife798Sn("https://i.hnkzy.com/q/1/860000000000003")
+    )
+    assertEquals(
+      "860000000000004",
+      ServiceLauncher.extractLife798Sn("HTTPS://I.HNKZY.COM/nfc.html?q=860000000000004")
+    )
+    assertNull(ServiceLauncher.extractLife798Sn("https://example.com/nfc.html?q=860000000000005"))
+    assertNull(ServiceLauncher.extractLife798Sn("https://i.hnkzy.com/q/1/not-a-number"))
+    assertNull(ServiceLauncher.extractLife798Sn("   "))
+  }
 }

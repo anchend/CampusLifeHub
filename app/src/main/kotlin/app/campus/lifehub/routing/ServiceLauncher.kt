@@ -30,6 +30,13 @@ object ServiceLauncher {
   const val ALIPAY_PACKAGE = "com.eg.android.AlipayGphone"
   const val WECHAT_PACKAGE = "com.tencent.mm"
 
+  /** 慧生活798 原生客户端包名及其对外导出的 NFC 落地页入口。 */
+  private const val LIFE798_PACKAGE = "com.cloudora.android"
+  private const val LIFE798_NFC_ACTIVITY = "com.ilife.module.device.view.activity.NfcActivity"
+  private const val LIFE798_NFC_URL_PREFIX = "https://i.hnkzy.com/nfc.html?q="
+  private const val LIFE798_SERVICE_ID = "life798"
+  private val LIFE798_ALLOWED_HOSTS = listOf("hnkzy", "cloudora")
+
   fun isHttpUrl(raw: String): Boolean {
     val trimmed = raw.trim()
     return trimmed.startsWith("http://", ignoreCase = true) ||
@@ -141,31 +148,45 @@ object ServiceLauncher {
   ): LaunchOutcome {
     return when (device.openVia) {
       DeviceOpenChannel.ALIPAY_QR -> {
-        val uri = QrRouter.buildAlipayQrUri(device.rawQrContent)
-        if (openUri(context, uri)) {
-          LaunchOutcome(true, "已通过支付宝打开「${device.name}」")
-        } else if (isHttpUrl(device.rawQrContent) && openUri(context, device.rawQrContent.trim())) {
-          LaunchOutcome(true, "未检测到支付宝，已交由系统浏览器打开")
+        val directLaunch = if (linkedService?.id == LIFE798_SERVICE_ID) {
+          launchLife798DeviceDetail(context, device.name, device.rawQrContent)
         } else {
-          copyToClipboard(context, device.name, device.rawQrContent)
-          LaunchOutcome(false, "未检测到支付宝，已复制设备码到剪贴板")
+          null
+        }
+        directLaunch ?: run {
+          val uri = QrRouter.buildAlipayQrUri(device.rawQrContent)
+          if (openUri(context, uri)) {
+            LaunchOutcome(true, "已通过支付宝打开「${device.name}」")
+          } else if (isHttpUrl(device.rawQrContent) && openUri(context, device.rawQrContent.trim())) {
+            LaunchOutcome(true, "未检测到支付宝，已交由系统浏览器打开")
+          } else {
+            copyToClipboard(context, device.name, device.rawQrContent)
+            LaunchOutcome(false, "未检测到支付宝，已复制设备码到剪贴板")
+          }
         }
       }
       DeviceOpenChannel.NATIVE_APP -> {
-        copyToClipboard(context, device.name, device.rawQrContent)
-        if (linkedService != null) {
-          // 1) 优先尝试标准公开 App Link / Deep Link：若官方客户端公开声明了该 URL 的 Intent 过滤器，直接交由其处理
-          tryOpenUrlInInstalledApp(context, device.name, device.rawQrContent, linkedService)
-            // 2) 若用户显式配置了自定义协议，尝试按自定义协议唤起
-            ?: buildNativeDeepLink(linkedService, device.rawQrContent)
-              ?.takeIf { openUri(context, it) }
-              ?.let { LaunchOutcome(true, "已复制设备码并打开「${linkedService.name}」") }
-            // 3) 回退到通过系统标准 Launcher Intent 打开官方客户端首页
-            ?: tryOpenNativeOrScheme(context, linkedService)
-              ?.let { LaunchOutcome(true, "已复制设备码并打开「${linkedService.name}」") }
-            ?: LaunchOutcome(false, "未安装 ${linkedService.name}，设备内容已复制")
+        val directLaunch = if (linkedService?.id == LIFE798_SERVICE_ID) {
+          launchLife798DeviceDetail(context, device.name, device.rawQrContent)
         } else {
-          LaunchOutcome(false, "该设备未关联原 App，已复制设备内容")
+          null
+        }
+        directLaunch ?: run {
+          copyToClipboard(context, device.name, device.rawQrContent)
+          if (linkedService != null) {
+            // 1) 优先尝试标准公开 App Link / Deep Link：若官方客户端公开声明了该 URL 的 Intent 过滤器，直接交由其处理
+            tryOpenUrlInInstalledApp(context, device.name, device.rawQrContent, linkedService)
+              // 2) 若用户显式配置了自定义协议，尝试按自定义协议唤起
+              ?: buildNativeDeepLink(linkedService, device.rawQrContent)
+                ?.takeIf { openUri(context, it) }
+                ?.let { LaunchOutcome(true, "已复制设备码并打开「${linkedService.name}」") }
+              // 3) 回退到通过系统标准 Launcher Intent 打开官方客户端首页
+              ?: tryOpenNativeOrScheme(context, linkedService)
+                ?.let { LaunchOutcome(true, "已复制设备码并打开「${linkedService.name}」") }
+              ?: LaunchOutcome(false, "未安装 ${linkedService.name}，设备内容已复制")
+          } else {
+            LaunchOutcome(false, "该设备未关联原 App，已复制设备内容")
+          }
         }
       }
       DeviceOpenChannel.WEBVIEW, DeviceOpenChannel.SYSTEM_BROWSER -> {
@@ -280,6 +301,66 @@ object ServiceLauncher {
   private fun String.takeCodePoints(max: Int): String {
     if (codePointCount(0, length) <= max) return this
     return substring(0, offsetByCodePoints(0, max)) + "…"
+  }
+
+  /**
+   * 调用慧生活798 对外导出的 NFC 落地页入口，以等价于轻触设备标签的方式打开对应设备详情页。
+   * 未安装客户端、解析不出有效设备编号或外部入口不可用时返回 null，由调用方安全回退。
+   */
+  private fun launchLife798DeviceDetail(
+    context: Context,
+    deviceName: String,
+    rawContent: String
+  ): LaunchOutcome? {
+    if (!isPackageInstalled(context, LIFE798_PACKAGE)) return null
+    val sn = extractLife798Sn(rawContent) ?: return null
+    val intent = Intent(
+      Intent.ACTION_VIEW,
+      Uri.parse(LIFE798_NFC_URL_PREFIX + Uri.encode(sn))
+    ).apply {
+      setClassName(LIFE798_PACKAGE, LIFE798_NFC_ACTIVITY)
+      addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    return runCatching {
+      context.startActivity(intent)
+      LaunchOutcome(true, "已直达「$deviceName」的设备页")
+    }.getOrNull()
+  }
+
+  /**
+   * 从设备码提取慧生活798 的纯数字设备编号（支持纯数字裸码、`?q=`/`?id=` query 参数及 `/q/1/<SN>` 末段路径）。
+   * URL 形态会校验域名归属，避免无关链接误匹配。
+   */
+  internal fun extractLife798Sn(rawContent: String): String? {
+    val trimmed = rawContent.trim()
+    if (trimmed.isEmpty()) return null
+    if (trimmed.all(Char::isDigit)) return trimmed
+    if (!isHttpUrl(trimmed)) return null
+    val uri = runCatching { URI(trimmed) }.getOrNull() ?: return null
+    val host = uri.host.orEmpty().lowercase()
+    if (LIFE798_ALLOWED_HOSTS.none { host.contains(it) }) return null
+
+    val query = uri.rawQuery.orEmpty()
+    if (query.isNotBlank()) {
+      val pairs = query.split("&").mapNotNull { part ->
+        val idx = part.indexOf('=')
+        if (idx <= 0) null
+        else part.substring(0, idx).lowercase() to part.substring(idx + 1).trim()
+      }
+      for (key in listOf("q", "id")) {
+        val hit = pairs.firstOrNull { it.first == key }?.second
+        if (!hit.isNullOrEmpty() && hit.all(Char::isDigit)) {
+          return hit
+        }
+      }
+    }
+
+    val lastSegment = uri.rawPath.orEmpty()
+      .split("/")
+      .lastOrNull { it.isNotBlank() }
+      ?.trim()
+      ?: return null
+    return lastSegment.takeIf { it.isNotEmpty() && it.all(Char::isDigit) }
   }
 
   /**
