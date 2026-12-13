@@ -244,103 +244,139 @@ def render_app_icon(size=512):
 
 
 def render_banner(app_icon):
-    """合成 1600x840 液态青瓷极光横幅（嵌入新版高精应用图标与三机位实拍）。"""
+    """合成 1600x840 极夜青瓷液态玻璃旗舰横幅（深色极光底 + 4 层精简排版 + 三机位柔光消融）。"""
+    from PIL import ImageEnhance
+
     W, H = 1600, 840
-    banner = Image.new("RGBA", (W, H), (242, 248, 250, 255))
+    banner = Image.new("RGBA", (W, H), (6, 21, 32, 255))
     bpx = banner.load()
+
+    # 1. 深邃冰川曜石斜向基底渐变
+    c_tl, c_mid, c_br = (6, 21, 32), (11, 44, 60), (5, 22, 33)
+    inv = 1.0 / (W + H - 2)
     for y in range(H):
-        t = y / (H - 1)
-        rgb = lerp_rgb((246, 251, 253), (226, 240, 243), t)
         for x in range(W):
+            t = (x + y) * inv
+            rgb = lerp_rgb(c_tl, c_mid, t / 0.52) if t < 0.52 else lerp_rgb(c_mid, c_br, (t - 0.52) / 0.48)
             bpx[x, y] = (*rgb, 255)
 
-    # 极光氛围柔光（呼应应用内 AmbientGlassBackground）
-    draw_radial_orb(banner, (180, 120), 520, (56, 189, 248), 46)
-    draw_radial_orb(banner, (1420, 180), 480, (99, 102, 241), 34)
-    draw_radial_orb(banner, (880, 790), 560, (45, 212, 191), 42)
+    # 2. 四点液态极光氛围光晕（重点在右侧三机位后方形成青瓷背光）
+    draw_radial_orb(banner, (220, 150), 540, (56, 189, 248), 64)
+    draw_radial_orb(banner, (1125, 360), 620, (20, 184, 166), 86)
+    draw_radial_orb(banner, (1460, 130), 460, (99, 102, 241), 54)
+    draw_radial_orb(banner, (310, 770), 430, (14, 165, 233), 40)
 
-    draw = ImageDraw.Draw(banner)
-    TEAL = (13, 106, 118)
-    INK = (15, 34, 44)
-    MUT = (76, 102, 112)
+    # 3. 左栏 4 层精简排版（使用独立透明图层 alpha_composite 实现真正的半透明液态玻璃胶囊）
+    ui_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(ui_layer)
 
-    # 极简左上点阵纹理
-    for r in range(3):
-        for c in range(6):
-            draw.ellipse((74 + c * 22, 52 + r * 22, 79 + c * 22, 57 + r * 22), fill=(120, 176, 180, 120))
-
-    # 版本徽章胶囊
+    # ① 顶部液态玻璃版本胶囊
     badge_text = "v1.1.0  ·  Android 8.0+  ·  零网络权限  ·  MIT"
-    f_badge = font(False, 21)
-    bw_pill = draw.textlength(badge_text, font=f_badge) + 42
-    draw.rounded_rectangle((88, 134, 88 + bw_pill, 178), 22, fill=(215, 236, 238, 220), outline=(14, 116, 144, 55), width=1)
-    draw.text((109, 156), badge_text, font=f_badge, fill=TEAL, anchor="lm")
+    f_badge = font(False, 20)
+    bw_pill = int(draw.textlength(badge_text, font=f_badge)) + 64
+    draw.rounded_rectangle(
+        (92, 128, 92 + bw_pill, 172),
+        22,
+        fill=(255, 255, 255, 24),
+        outline=(125, 211, 252, 92),
+        width=1,
+    )
+    draw.ellipse((114, 145, 124, 155), fill=(45, 212, 191, 255))
+    draw.text((136, 150), badge_text, font=f_badge, fill=(224, 244, 250, 245), anchor="lm")
 
-    # 新版液态玻璃应用图标 + 标题锁定
-    icon_sz = 128
+    # ② 新版发光液态玻璃图标 + 品牌锁定
+    icon_sz = 122
     icon_resized = app_icon.resize((icon_sz, icon_sz), Image.LANCZOS)
-    icon_sh = Image.new("RGBA", (icon_sz + 36, icon_sz + 36), (0, 0, 0, 0))
-    ImageDraw.Draw(icon_sh).rounded_rectangle((18, 24, icon_sz + 18, icon_sz + 24), 30, fill=(10, 56, 72, 62))
-    icon_sh = icon_sh.filter(ImageFilter.GaussianBlur(radius=12))
-    banner.alpha_composite(icon_sh, (70, 206))
-    banner.alpha_composite(icon_resized, (88, 220))
+    draw_radial_orb(banner, (92 + icon_sz // 2, 218 + icon_sz // 2), 124, (45, 212, 191), 76)
+    icon_sh = Image.new("RGBA", (icon_sz + 44, icon_sz + 44), (0, 0, 0, 0))
+    ImageDraw.Draw(icon_sh).rounded_rectangle((22, 28, icon_sz + 22, icon_sz + 28), 30, fill=(2, 10, 16, 155))
+    icon_sh = icon_sh.filter(ImageFilter.GaussianBlur(radius=14))
+    banner.alpha_composite(icon_sh, (70, 200))
+    banner.alpha_composite(icon_resized, (92, 218))
 
-    draw.text((242, 266), "一码校园", font=font(True, 86), fill=INK, anchor="lm")
-    draw.text((245, 334), "CampusLifeHub · Offline Campus QR Vault", font=font(True, 20), fill=TEAL, anchor="lm")
+    draw.text((240, 260), "一码校园", font=font(True, 86), fill=(248, 250, 252, 255), anchor="lm")
+    draw.text((244, 326), "CampusLifeHub", font=font(True, 27), fill=(94, 234, 212, 255), anchor="lm")
 
-    draw.text((90, 422), "把宿舍楼里零散的校园设备码，收进一个盒子里", font=font(True, 30), fill=INK)
-    draw.text((90, 474), "统一离线识码 · 本地高清重生成 · 系统公开 Intent 确认直达", font=font(False, 23), fill=MUT)
+    # ③ 两行高留白核心 Slogan + 克制副说明
+    draw.text((92, 412), "把宿舍里零散的校园设备码", font=font(True, 37), fill=(241, 245, 249, 255))
+    draw.text((92, 466), "收进一个离线液态玻璃收藏盒", font=font(True, 37), fill=(153, 246, 228, 255))
+    draw.text((92, 540), "离线识码 · 高清重生成 · 系统公开接口确认直达", font=font(False, 22), fill=(156, 190, 204, 238))
 
+    # ④ 3 枚液态玻璃特性徽章
     pills = [
-        ("液态玻璃 UI", (14, 116, 144, 245), (255, 255, 255, 255)),
-        ("物理零联网", (214, 236, 234, 235), (13, 106, 118, 255)),
-        ("15+ 校园平台", (214, 231, 244, 235), (18, 72, 102, 255)),
+        ("液态玻璃 UI", (14, 134, 144, 220), (153, 246, 228, 130), (255, 255, 255, 255), None),
+        ("物理零联网", (255, 255, 255, 22), (255, 255, 255, 76), (232, 246, 252, 255), (56, 189, 248, 255)),
+        ("15+ 校园平台", (255, 255, 255, 22), (255, 255, 255, 76), (232, 246, 252, 255), (45, 212, 191, 255)),
     ]
-    x = 90
+    px_x = 92
     f_tag = font(True, 22)
-    for text, bg_c, fg_c in pills:
-        pw = draw.textlength(text, font=f_tag) + 42
-        draw.rounded_rectangle((x, 548, x + pw, 594), 23, fill=bg_c)
-        draw.text((x + 21, 571), text, font=f_tag, fill=fg_c, anchor="lm")
-        x += pw + 14
+    for text, bg_c, rim_c, fg_c, dot_c in pills:
+        extra = 22 if dot_c else 0
+        pw = int(draw.textlength(text, font=f_tag)) + 44 + extra
+        draw.rounded_rectangle((px_x, 622, px_x + pw, 672), 25, fill=bg_c, outline=rim_c, width=1)
+        if dot_c:
+            draw.ellipse((px_x + 20, 642, px_x + 30, 652), fill=dot_c)
+            draw.text((px_x + 40, 647), text, font=f_tag, fill=fg_c, anchor="lm")
+        else:
+            draw.text((px_x + 22, 647), text, font=f_tag, fill=fg_c, anchor="lm")
+        px_x += pw + 14
 
-    draw.line((90, 654, 690, 654), fill=(182, 208, 212, 190), width=2)
-    draw.text((90, 686), "Kotlin 2.3  ·  Jetpack Compose  ·  Camera2 + ZXing  ·  100% 本地存储", font=font(False, 20), fill=MUT)
-    draw.text((90, 742), "github.com/anchend/CampusLifeHub", font=font(False, 22), fill=(104, 134, 142))
+    banner.alpha_composite(ui_layer)
 
-    def place_phone(shot_name, inner_w, pos, front=False):
+    # 4. 右侧三机位旗舰展示（深底托浅色主屏，钛灰细边 + 镜面微高光 + 柔散投影）
+    def place_phone(shot_name, inner_w, pos, front=False, dim=1.0):
         shot_path = os.path.join(OUT, shot_name)
         if not os.path.exists(shot_path):
             return
         shot = Image.open(shot_path).convert("RGB")
+        if dim < 1.0:
+            shot = ImageEnhance.Brightness(shot).enhance(dim)
         inner_h = int(inner_w * shot.height / shot.width)
         shot = shot.resize((inner_w, inner_h), Image.LANCZOS)
-        bez = 11
+        bez = 10
         bw, bh = inner_w + bez * 2, inner_h + bez * 2
         frame = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
         ImageDraw.Draw(frame).rounded_rectangle(
             (0, 0, bw - 1, bh - 1),
             42,
-            fill=(20, 25, 32, 255),
-            outline=(255, 255, 255, 70),
+            fill=(16, 22, 30, 255),
+            outline=(255, 255, 255, 115 if front else 68),
             width=2,
         )
         frame.paste(shot, (bez, bez), rounded_mask((inner_w, inner_h), 32))
-        shadow = Image.new("RGBA", (bw + 56, bh + 56), (0, 0, 0, 0))
+
+        shadow = Image.new("RGBA", (bw + 72, bh + 72), (0, 0, 0, 0))
         ImageDraw.Draw(shadow).rounded_rectangle(
-            (28, 34, bw + 27, bh + 33),
+            (36, 44, bw + 35, bh + 43),
             46,
-            fill=(10, 42, 54, 88 if front else 54),
+            fill=(2, 10, 18, 165 if front else 115),
         )
-        shadow = shadow.filter(ImageFilter.GaussianBlur(radius=18 if front else 13))
-        banner.alpha_composite(shadow, (pos[0] - 28, pos[1] - 28))
+        shadow = shadow.filter(ImageFilter.GaussianBlur(radius=24 if front else 16))
+        banner.alpha_composite(shadow, (pos[0] - 36, pos[1] - 36))
         banner.alpha_composite(frame, pos)
 
-    place_phone("theme_sunset.jpg", 264, (770, 174))
-    place_phone("home_dark.jpg", 264, (1256, 192))
-    place_phone("home.png", 302, (974, 82), front=True)
+    place_phone("theme_sunset.jpg", 256, (764, 178), front=False, dim=0.93)
+    place_phone("home_dark.jpg", 256, (1266, 196), front=False, dim=0.96)
+    place_phone("home.png", 310, (968, 72), front=True, dim=1.0)
 
-    return banner.convert("RGB")
+    # 5. 底部顺滑极夜渐变消融，消除三台手机底边的生硬裁切
+    fade_h = 128
+    fade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fade)
+    for dy in range(fade_h):
+        t = dy / (fade_h - 1)
+        a = int(228 * (t ** 1.7))
+        y = H - fade_h + dy
+        fd.line((0, y, W, y), fill=(5, 20, 30, a))
+    banner.alpha_composite(fade)
+
+    # 6. 外框圆角 + 极细玻璃高光描边（在 GitHub 浅/深主题下均保持精致卡片感）
+    out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    out.paste(banner, (0, 0), rounded_mask((W, H), 28))
+    rim_out = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(rim_out).rounded_rectangle((1, 1, W - 2, H - 2), 27, outline=(255, 255, 255, 44), width=2)
+    out.alpha_composite(rim_out)
+    return out
 
 
 if __name__ == "__main__":
